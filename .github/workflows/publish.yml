@@ -1,0 +1,42 @@
+name: Publish verified experimental package
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check-tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Require the exact experimental release tag
+        shell: bash
+        run: |
+          version=$(node -p "require('./package.json').version")
+          [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v$version" && "$version" == *-experimental.* ]]
+  checks:
+    needs: check-tag
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: checks
+    runs-on: ubuntu-latest
+    environment: npm-release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.13.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: verified-package
+          path: package
+      - name: Verify the tested tarball before publishing
+        env:
+          EXPECTED_SHA256: ${{ needs.checks.outputs.package-sha256 }}
+        run: |
+          [[ "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  package/package.tgz\n' "$EXPECTED_SHA256" | sha256sum -c -
+      - name: Publish the tested tarball using npm trusted publishing
+        run: npm publish ./package/package.tgz --ignore-scripts --access public --tag experimental --provenance --registry=https://registry.npmjs.org/

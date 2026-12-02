@@ -1,0 +1,501 @@
+{
+  "started": "2026-12-02T01:01:55.550Z",
+  "node": "v24.13.0",
+  "host": "Darwin 25.2.0 arm64",
+  "docker": "28.0.1 8 CPUs 8218316800 bytes",
+  "image": "sha256:723d0f74417bdcf5ff4be206afbcc8d26ba0779062b04c47c33cbc5320b3c085",
+  "cases": [
+    {
+      "size": "small",
+      "concurrency": 1,
+      "readers": 2,
+      "rounds": 3,
+      "eventBytes": 256,
+      "chunkBytes": 256,
+      "seconds": 0.5898131250000002,
+      "appendMs": {
+        "n": 3,
+        "p50": 33.34,
+        "p95": 38.16
+      },
+      "queueAckMs": {
+        "n": 3,
+        "p50": 3.82,
+        "p95": 5.25
+      },
+      "queueWakeMs": {
+        "n": 3,
+        "p50": 7.91,
+        "p95": 11.96
+      },
+      "firstChunkMs": {
+        "n": 2,
+        "p50": 157.25,
+        "p95": 159.11
+      },
+      "writeStartToReadMs": {
+        "n": 6,
+        "p50": 134.06,
+        "p95": 151.58
+      },
+      "ackToReadMs": {
+        "n": 6,
+        "p50": 113.88,
+        "p95": 117.76
+      },
+      "replaySeconds": 0.086423041,
+      "replayBytes": 1536,
+      "replayMiBps": 0.016949689955945892,
+      "invocations": 44,
+      "requestBytes": 5601,
+      "responseBytes": 6859,
+      "nodeRssStart": 104333312,
+      "nodeRssPeak": 128565248,
+      "nodeRssEnd": 128614400,
+      "serverLifetimePeakRss": 1025187840,
+      "diskBefore": 230420480,
+      "diskAfter": 230420480,
+      "diskGrowth": 0,
+      "adapterMetrics": {
+        "append_latency_ms": {
+          "samples": 4,
+          "sum": 156.05037500000026
+        },
+        "event_payload_bytes": {
+          "samples": 4,
+          "sum": 1532
+        },
+        "delivery_attempts": {
+          "samples": 3,
+          "sum": 3
+        },
+        "queue_age_ms": {
+          "samples": 3,
+          "sum": 22
+        },
+        "stream_polls": {
+          "samples": 14,
+          "sum": 14
+        },
+        "stream_lag_chunks": {
+          "samples": 14,
+          "sum": 24
+        },
+        "stream_payload_bytes": {
+          "samples": 3,
+          "sum": 768
+        }
+      }
+    },
+    {
+      "size": "small",
+      "concurrency": 10,
+      "readers": 2,
+      "rounds": 3,
+      "eventBytes": 256,
+      "chunkBytes": 256,
+      "seconds": 0.9301535829999998,
+      "appendMs": {
+        "n": 30,
+        "p50": 62.96,
+        "p95": 73.45
+      },
+      "queueAckMs": {
+        "n": 30,
+        "p50": 5.18,
+        "p95": 11.51
+      },
+      "queueWakeMs": {
+        "n": 30,
+        "p50": 7.9,
+        "p95": 14.03
+      },
+      "firstChunkMs": {
+        "n": 20,
+        "p50": 226.35,
+        "p95": 253.47
+      },
+      "writeStartToReadMs": {
+        "n": 60,
+        "p50": 211.15,
+        "p95": 239.36
+      },
+      "ackToReadMs": {
+        "n": 60,
+        "p50": 152.42,
+        "p95": 174.82
+      },
+      "replaySeconds": 0.1905341669999998,
+      "replayBytes": 15360,
+      "replayMiBps": 0.07688089611770269,
+      "invocations": 440,
+      "requestBytes": 56010,
+      "responseBytes": 68614,
+      "nodeRssStart": 117964800,
+      "nodeRssPeak": 172457984,
+      "nodeRssEnd": 172474368,
+      "serverLifetimePeakRss": 1044606976,
+      "diskBefore": 230420480,
+      "diskAfter": 230420480,
+      "diskGrowth": 0,
+      "adapterMetrics": {
+        "append_latency_ms": {
+          "samples": 40,
+          "sum": 2481.3230839999997
+        },
+        "event_payload_bytes": {
+          "samples": 40,
+          "sum": 15320
+        },
+        "delivery_attempts": {
+          "samples": 30,
+          "sum": 30
+        },
+        "queue_age_ms": {
+          "samples": 30,
+          "sum": 236
+        },
+        "stream_polls": {
+          "samples": 140,
+          "sum": 140
+        },
+        "stream_lag_chunks": {
+          "samples": 140,
+          "sum": 220
+        },
+        "stream_payload_bytes": {
+          "samples": 30,
+          "sum": 7680
+        }
+      }
+    },
+    {
+      "size": "small",
+      "concurrency": 50,
+      "readers": 2,
+      "rounds": 3,
+      "eventBytes": 256,
+      "chunkBytes": 256,
+      "seconds": 1.7514685419999996,
+      "appendMs": {
+        "n": 150,
+        "p50": 144.19,
+        "p95": 217.94
+      },
+      "queueAckMs": {
+        "n": 150,
+        "p50": 12.95,
+        "p95": 25.3
+      },
+      "queueWakeMs": {
+        "n": 150,
+        "p50": 14.06,
+        "p95": 26.63
+      },
+      "firstChunkMs": {
+        "n": 100,
+        "p50": 306.89,
+        "p95": 363.52
+      },
+      "writeStartToReadMs": {
+        "n": 300,
+        "p50": 315.54,
+        "p95": 415.73
+      },
+      "ackToReadMs": {
+        "n": 300,
+        "p50": 222.1,
+        "p95": 267.11
+      },
+      "replaySeconds": 0.3844255000000003,
+      "replayBytes": 76800,
+      "replayMiBps": 0.19052374907491815,
+      "invocations": 2200,
+      "requestBytes": 280050,
+      "responseBytes": 343148,
+      "nodeRssStart": 172490752,
+      "nodeRssPeak": 285933568,
+      "nodeRssEnd": 274595840,
+      "serverLifetimePeakRss": 1064833024,
+      "diskBefore": 230420480,
+      "diskAfter": 230420480,
+      "diskGrowth": 0,
+      "adapterMetrics": {
+        "append_latency_ms": {
+          "samples": 200,
+          "sum": 27735.424459000005
+        },
+        "event_payload_bytes": {
+          "samples": 200,
+          "sum": 76600
+        },
+        "delivery_attempts": {
+          "samples": 150,
+          "sum": 150
+        },
+        "queue_age_ms": {
+          "samples": 150,
+          "sum": 2189
+        },
+        "stream_polls": {
+          "samples": 700,
+          "sum": 700
+        },
+        "stream_lag_chunks": {
+          "samples": 700,
+          "sum": 959
+        },
+        "stream_payload_bytes": {
+          "samples": 150,
+          "sum": 38400
+        }
+      }
+    },
+    {
+      "size": "large",
+      "concurrency": 1,
+      "readers": 2,
+      "rounds": 4,
+      "eventBytes": 294912,
+      "chunkBytes": 65536,
+      "seconds": 0.7196445410000005,
+      "appendMs": {
+        "n": 4,
+        "p50": 76.51,
+        "p95": 87.81
+      },
+      "queueAckMs": {
+        "n": 4,
+        "p50": 1.98,
+        "p95": 4.43
+      },
+      "queueWakeMs": {
+        "n": 4,
+        "p50": 2.46,
+        "p95": 9.03
+      },
+      "firstChunkMs": {
+        "n": 2,
+        "p50": 133.83,
+        "p95": 134.44
+      },
+      "writeStartToReadMs": {
+        "n": 8,
+        "p50": 111.82,
+        "p95": 138.29
+      },
+      "ackToReadMs": {
+        "n": 8,
+        "p50": 91.97,
+        "p95": 120.62
+      },
+      "replaySeconds": 0.09943716600000062,
+      "replayBytes": 524288,
+      "replayMiBps": 5.028300987580407,
+      "invocations": 61,
+      "requestBytes": 2451419,
+      "responseBytes": 1401708,
+      "nodeRssStart": 271548416,
+      "nodeRssPeak": 313556992,
+      "nodeRssEnd": 317161472,
+      "serverLifetimePeakRss": 1107947520,
+      "diskBefore": 230420480,
+      "diskAfter": 230420480,
+      "diskGrowth": 0,
+      "adapterMetrics": {
+        "append_latency_ms": {
+          "samples": 5,
+          "sum": 313.66608300000007
+        },
+        "event_payload_bytes": {
+          "samples": 5,
+          "sum": 1573510
+        },
+        "delivery_attempts": {
+          "samples": 4,
+          "sum": 4
+        },
+        "queue_age_ms": {
+          "samples": 4,
+          "sum": 17
+        },
+        "stream_polls": {
+          "samples": 18,
+          "sum": 18
+        },
+        "stream_lag_chunks": {
+          "samples": 18,
+          "sum": 40
+        },
+        "stream_payload_bytes": {
+          "samples": 4,
+          "sum": 262144
+        }
+      }
+    },
+    {
+      "size": "large",
+      "concurrency": 10,
+      "readers": 2,
+      "rounds": 4,
+      "eventBytes": 294912,
+      "chunkBytes": 65536,
+      "seconds": 2.5198713340000003,
+      "appendMs": {
+        "n": 40,
+        "p50": 239.09,
+        "p95": 308.66
+      },
+      "queueAckMs": {
+        "n": 40,
+        "p50": 11.35,
+        "p95": 37.14
+      },
+      "queueWakeMs": {
+        "n": 40,
+        "p50": 14.04,
+        "p95": 38
+      },
+      "firstChunkMs": {
+        "n": 20,
+        "p50": 215.57,
+        "p95": 256.02
+      },
+      "writeStartToReadMs": {
+        "n": 80,
+        "p50": 227.75,
+        "p95": 407.4
+      },
+      "ackToReadMs": {
+        "n": 80,
+        "p50": 149.76,
+        "p95": 317.53
+      },
+      "replaySeconds": 0.4921915410000001,
+      "replayBytes": 5242880,
+      "replayMiBps": 10.158646753337841,
+      "invocations": 610,
+      "requestBytes": 24514190,
+      "responseBytes": 14017139,
+      "nodeRssStart": 317440000,
+      "nodeRssPeak": 455540736,
+      "nodeRssEnd": 280477696,
+      "serverLifetimePeakRss": 1469665280,
+      "diskBefore": 230420480,
+      "diskAfter": 267722752,
+      "diskGrowth": 37302272,
+      "adapterMetrics": {
+        "append_latency_ms": {
+          "samples": 50,
+          "sum": 10663.409922
+        },
+        "event_payload_bytes": {
+          "samples": 50,
+          "sum": 15735100
+        },
+        "delivery_attempts": {
+          "samples": 40,
+          "sum": 40
+        },
+        "queue_age_ms": {
+          "samples": 40,
+          "sum": 637
+        },
+        "stream_polls": {
+          "samples": 180,
+          "sum": 180
+        },
+        "stream_lag_chunks": {
+          "samples": 180,
+          "sum": 292
+        },
+        "stream_payload_bytes": {
+          "samples": 40,
+          "sum": 2621440
+        }
+      }
+    },
+    {
+      "size": "large",
+      "concurrency": 50,
+      "readers": 2,
+      "rounds": 4,
+      "eventBytes": 294912,
+      "chunkBytes": 65536,
+      "seconds": 7.628350500000001,
+      "appendMs": {
+        "n": 200,
+        "p50": 1024.97,
+        "p95": 1294.62
+      },
+      "queueAckMs": {
+        "n": 200,
+        "p50": 37.66,
+        "p95": 92.68
+      },
+      "queueWakeMs": {
+        "n": 200,
+        "p50": 44.44,
+        "p95": 120.58
+      },
+      "firstChunkMs": {
+        "n": 100,
+        "p50": 661.6,
+        "p95": 1039.84
+      },
+      "writeStartToReadMs": {
+        "n": 400,
+        "p50": 674.33,
+        "p95": 896.61
+      },
+      "ackToReadMs": {
+        "n": 400,
+        "p50": 379.55,
+        "p95": 598
+      },
+      "replaySeconds": 1.1540324580000014,
+      "replayBytes": 26214400,
+      "replayMiBps": 21.663168853436158,
+      "invocations": 3087,
+      "requestBytes": 122570987,
+      "responseBytes": 70087476,
+      "nodeRssStart": 276234240,
+      "nodeRssPeak": 442580992,
+      "nodeRssEnd": 356958208,
+      "serverLifetimePeakRss": 2179772416,
+      "diskBefore": 267722752,
+      "diskAfter": 1178607616,
+      "diskGrowth": 910884864,
+      "adapterMetrics": {
+        "append_latency_ms": {
+          "samples": 250,
+          "sum": 209994.90591700003
+        },
+        "event_payload_bytes": {
+          "samples": 250,
+          "sum": 78675500
+        },
+        "delivery_attempts": {
+          "samples": 200,
+          "sum": 200
+        },
+        "queue_age_ms": {
+          "samples": 200,
+          "sum": 10556
+        },
+        "stream_polls": {
+          "samples": 937,
+          "sum": 937
+        },
+        "stream_lag_chunks": {
+          "samples": 937,
+          "sum": 1440
+        },
+        "stream_payload_bytes": {
+          "samples": 200,
+          "sum": 13107200
+        }
+      }
+    }
+  ]
+}

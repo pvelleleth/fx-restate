@@ -1,0 +1,53 @@
+name: Adapter checks
+on:
+  push:
+  pull_request:
+  workflow_call:
+    outputs:
+      package-sha256:
+        description: SHA-256 of the tarball that passed the installed-consumer smoke test
+        value: ${{ jobs.verify.outputs.package-sha256 }}
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      package-sha256: ${{ steps.smoke.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.13.0
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run test:integration
+      - run: npm run test:scale
+      - name: Pack the tested build
+        run: |
+          mkdir "$RUNNER_TEMP/dist"
+          # npm provenance must match the actual repository, including on forks.
+          npm pkg set repository.type=git "repository.url=git+${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/dist"
+          mv "$RUNNER_TEMP/dist/"*.tgz "$RUNNER_TEMP/dist/package.tgz"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22.12.0
+      - name: Test the distributable on the minimum supported Node version
+        id: smoke
+        run: |
+          cd "$RUNNER_TEMP/dist"
+          node "$GITHUB_WORKSPACE/scripts/pack-smoke.mjs" package.tgz
+          echo "sha256=$(sha256sum package.tgz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: verified-package
+          path: ${{ runner.temp }}/dist/package.tgz
+          if-no-files-found: error
+          retention-days: 7
